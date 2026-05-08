@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coping Library</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="top-bar">
+  <div class="tb-logo">🧠 Coping Library</div>
+  <button class="tb-btn active" data-filter="all"      onclick="filterCards('all', this)">All strategies</button>
+  <button class="tb-btn"        data-filter="anger"    onclick="filterCards('anger', this)">😡 Anger</button>
+  <button class="tb-btn"        data-filter="anxiety"  onclick="filterCards('anxiety', this)">😰 Anxiety</button>
+  <button class="tb-btn"        data-filter="sadness"  onclick="filterCards('sadness', this)">😢 Sadness</button>
+  <button class="tb-btn"        data-filter="shame"    onclick="filterCards('shame', this)">😳 Shame</button>
+  <button class="tb-btn"        data-filter="stress"   onclick="filterCards('stress', this)">😩 Stress</button>
+  <button class="tb-btn"        data-filter="numbness" onclick="filterCards('numbness', this)">😑 Numbness</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-title">The Coping <span>Strategy Library</span></div>
+  <div class="hero-sub">12 evidence-based CBT strategies to help you handle big emotions. Read, reflect, rate — and find what works <em>for you</em>.</div>
+  <div class="hero-controls">
+    <button class="filter-pill active" data-pf="all"        onclick="filterPersonality('all', this)">👤 Everyone</button>
+    <button class="filter-pill"        data-pf="active"     onclick="filterPersonality('active', this)">🏃 Active person</button>
+    <button class="filter-pill"        data-pf="creative"   onclick="filterPersonality('creative', this)">🎨 Creative person</button>
+    <button class="filter-pill"        data-pf="reflective" onclick="filterPersonality('reflective', this)">📖 Reflective person</button>
+    <button class="filter-pill"        data-pf="social"     onclick="filterPersonality('social', this)">🤝 Social person</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+  <!-- Stats -->
+  <div class="stats-bar">
+    <div class="stat-card"><div class="stat-num">12</div><div class="stat-lbl">STRATEGIES</div></div>
+    <div class="stat-card"><div class="stat-num" id="stat-rated">0</div><div class="stat-lbl">RATED BY YOU</div></div>
+    <div class="stat-card"><div class="stat-num" id="stat-commented">0</div><div class="stat-lbl">COMMENTED</div></div>
+    <div class="stat-card"><div class="stat-num" id="stat-quiz">0/0</div><div class="stat-lbl">QUIZ SCORE</div></div>
+  </div>
+
+  <!-- My Ranking -->
+  <div class="my-ranking">
+    <div class="ranking-title">⭐ My Personal Ranking</div>
+    <div class="ranking-sub">Rate strategies using stars — your top-rated ones appear here.</div>
+    <div class="ranking-list" id="ranking-list">
+      <div class="ranking-empty">Rate strategies to build your personal ranking!</div>
+    </div>
+  </div>
+
+  <!-- No results -->
+  <div class="no-cards-msg" id="no-cards-msg">No strategies match this filter. Try another one!</div>
+
+  <!-- Cards injected here by app.js -->
+  <div id="cards-container"></div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
